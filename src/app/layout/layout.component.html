@@ -1,0 +1,42 @@
+<div class="layout" [class.sidebar-expanded]="isSidebarExpanded">
+  <!-- Header -->
+  <div class="header">
+    <h2 class="app-title">My Application</h2>
+    <div class="header-icons">
+      <i class="pi pi-bell"></i>
+      <i class="pi pi-cog"></i>
+      <div class="user-info">
+        <p-avatar
+          image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+          shape="circle"
+          size="large"
+        ></p-avatar>
+        <span class="username">John Doe</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout-body">
+    <!-- Sidebar -->
+    <div
+      class="sidebar"
+      [class.expanded]="isSidebarExpanded"
+      (mouseenter)="expandSidebar()"
+      (mouseleave)="collapseSidebar()"
+    >
+      <ul class="menu">
+        <li *ngFor="let item of menuItems">
+          <a [routerLink]="item.route" class="menu-item">
+            <i [class]="item.icon"></i>
+            <span class="menu-label">{{ item.label }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
